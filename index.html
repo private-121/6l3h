@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>تقييم الطلعة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sand: #faf3e0;
+  --dark: #1e0f06;
+  --brown: #3b1f0e;
+  --gold: #c9973a;
+  --gold2: #e8b84b;
+  --accent: #7a3b10;
+  --border: rgba(201,151,58,0.25);
+}
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--sand);
+  color: var(--dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.page { display:none; min-height:100vh; }
+.page.active { display:block; }
+
+/* ─── LANDING ─── */
+#pg-land {
+background: linear-gradient(170deg,#1e0f06 0%,#3b1f0e 55%,#1e0f06 100%);
+display:flex; flex-direction:column; align-items:center;
+padding: 0 22px 50px;
+}
+.land-icon {
+width:84px; height:84px; border-radius:50%;
+background: radial-gradient(circle at 35% 35%,#e8b84b,#c9973a,#8b4513);
+display:flex; align-items:center; justify-content:center;
+font-size:42px; margin: 36px auto 0;
+box-shadow: 0 0 0 8px rgba(201,151,58,0.15), 0 20px 40px rgba(0,0,0,0.5);
+animation: pulse 3s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+.land-title { font-size:27px; font-weight:900; color:var(–gold2); margin-top:20px; line-height:1.45; text-align:center; }
+.land-sub { font-size:13px; font-weight:400; color:rgba(245,230,200,0.6); margin-top:6px; text-align:center; }
+.sep { display:flex; align-items:center; gap:10px; width:100%; max-width:340px; margin:26px auto; }
+.sep-line { flex:1; height:1px; background:linear-gradient(90deg,transparent,var(–gold),transparent); }
+.sep-dot { width:5px; height:5px; border-radius:50%; background:var(–gold); }
+.stories { width:100%; max-width:400px; margin:0 auto; }
+.scard { background:rgba(255,255,255,0.06); border:1px solid rgba(201,151,58,0.18); border-radius:18px; padding:18px; margin-bottom:12px; }
+.scard-emoji { font-size:22px; margin-bottom:8px; }
+.scard-text { font-size:14px; font-weight:400; color:rgba(245,230,200,0.82); line-height:1.75; }
+.scard-text b { color:var(–gold2); font-weight:700; }
+.joke { background:rgba(139,69,19,0.22); border:1px solid rgba(201,151,58,0.3); border-radius:18px; padding:18px; margin-top:4px; text-align:center; }
+.joke-label { color:var(–gold); font-size:12px; font-weight:600; letter-spacing:2px; margin-bottom:10px; }
+.joke-text { color:rgba(245,230,200,0.88); font-size:14px; font-weight:400; line-height:1.8; }
+.name-sec { width:100%; max-width:400px; margin:26px auto 0; text-align:center; }
+.name-label { color:var(–gold); font-size:13px; font-weight:600; letter-spacing:2px; margin-bottom:14px; }
+.name-inp {
+width:100%; padding:16px 20px; border-radius:14px;
+border:1.5px solid rgba(201,151,58,0.35);
+background:rgba(255,255,255,0.08);
+color:#faf3e0; font-family:‘Cairo’,sans-serif; font-size:16px; font-weight:500;
+text-align:center; outline:none; -webkit-appearance:none;
+transition:border-color .25s,background .25s;
+}
+.name-inp::placeholder { color:rgba(245,230,200,0.38); }
+.name-inp:focus { border-color:var(–gold); background:rgba(255,255,255,0.13); }
+.btn-enter {
+margin-top:16px; width:100%; padding:18px; border-radius:14px; border:none;
+background:linear-gradient(135deg,#e8b84b,#c9973a,#a07830);
+color:var(–dark); font-family:‘Cairo’,sans-serif; font-size:17px; font-weight:900;
+cursor:pointer; box-shadow:0 8px 24px rgba(201,151,58,0.32);
+transition:transform .15s;
+}
+.btn-enter:active { transform:scale(0.97); }
+.credit-land { margin-top:14px; text-align:center; color:rgba(201,151,58,0.45); font-size:11px; font-weight:400; }
+
+/* ─── RATING PAGE ─── */
+#pg-rate { background:var(–sand); }
+.rate-hdr {
+background:linear-gradient(135deg,#1e0f06,#3b1f0e);
+padding:22px 20px 32px; text-align:center; position:relative;
+}
+.rate-hdr::after {
+content:’’; position:absolute; bottom:-18px; left:0; right:0; height:36px;
+background:var(–sand); border-radius:50% 50% 0 0 / 100% 100% 0 0;
+}
+.rate-hdr-g { color:var(–gold2); font-size:13px; font-weight:400; margin-bottom:4px; opacity:.8; }
+.rate-hdr-t { color:#fff; font-size:20px; font-weight:900; }
+.rate-body { padding:30px 20px 140px; max-width:440px; margin:0 auto; }
+
+.qb { background:#fff; border:1px solid var(–border); border-radius:20px; padding:20px 18px; margin-bottom:14px; box-shadow:0 2px 10px rgba(30,15,6,0.06); }
+.qb-em { font-size:24px; margin-bottom:8px; }
+.qb-t { font-size:15px; font-weight:700; color:var(–dark); margin-bottom:14px; line-height:1.55; }
+.qb-s { font-size:12px; color:var(–accent); opacity:.7; margin-top:-10px; margin-bottom:12px; font-weight:400; }
+
+.stars { display:flex; gap:8px; justify-content:center; flex-direction:row-reverse; }
+.stars input { display:none; }
+.stars label { font-size:34px; cursor:pointer; color:#ddd; transition:color .15s,transform .15s; line-height:1; }
+.stars input:checked ~ label, .stars label:hover, .stars label:hover ~ label { color:var(–gold); }
+.stars label:active { transform:scale(1.25); }
+
+.opts { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+.opts.c1 { grid-template-columns:1fr; }
+.opts.c3 { grid-template-columns:1fr 1fr 1fr; }
+.opt {
+border:1.5px solid var(–border); border-radius:13px; padding:12px 8px;
+text-align:center; cursor:pointer; background:transparent;
+font-family:‘Cairo’,sans-serif; font-size:12.5px; font-weight:500;
+color:var(–dark); line-height:1.45; -webkit-appearance:none;
+transition:border-color .2s,background .2s,color .2s;
+}
+.opt:active { transform:scale(0.97); }
+.opt.sel { border-color:var(–gold); background:linear-gradient(135deg,rgba(201,151,58,0.13),rgba(201,151,58,0.06)); color:var(–accent); font-weight:700; }
+.opt-em { font-size:20px; display:block; margin-bottom:5px; }
+
+.dmeter { display:flex; gap:7px; justify-content:center; flex-wrap:wrap; }
+.ddot {
+width:34px; height:34px; border-radius:50%; border:2px solid var(–border);
+background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center;
+font-size:12px; font-family:‘Cairo’,sans-serif; font-weight:700; color:var(–accent);
+transition:all .15s;
+}
+.ddot.lit { border-color:var(–gold); background:var(–gold); color:var(–dark); transform:scale(1.15); }
+
+.mood-row { display:flex; gap:6px; justify-content:center; }
+.mood-em { font-size:28px; cursor:pointer; opacity:.35; transition:opacity .2s,transform .2s; }
+.mood-em.on { opacity:1; transform:scale(1.35); }
+.mood-lbl { display:flex; justify-content:space-between; font-size:10px; color:var(–accent); opacity:.7; margin-top:6px; padding:0 2px; }
+
+.qtx {
+width:100%; padding:14px 16px; border-radius:13px; border:1.5px solid var(–border);
+font-family:‘Cairo’,sans-serif; font-size:14px; font-weight:400;
+resize:none; outline:none; color:var(–dark); background:#faf8f5;
+line-height:1.75; transition:border-color .2s;
+}
+.qtx:focus { border-color:var(–gold); }
+
+/* ─── TERMS BLOCK ─── */
+.terms-blk {
+background:#fff; border:2px solid var(–border); border-radius:20px;
+padding:20px 18px; margin-bottom:14px;
+box-shadow:0 2px 10px rgba(30,15,6,0.06); text-align:center;
+}
+.terms-t { font-size:14px; font-weight:700; color:var(–dark); margin-bottom:16px; line-height:1.65; }
+.terms-t b { color:var(–accent); }
+.terms-t small { font-size:11px; color:var(–accent); opacity:.65; font-weight:400; display:block; margin-top:4px; }
+.chk-wrap { display:inline-flex; align-items:center; gap:12px; cursor:pointer; }
+.chk-box {
+width:44px; height:44px; border-radius:12px; border:2.5px solid var(–gold);
+background:transparent; display:flex; align-items:center; justify-content:center;
+font-size:24px; transition:all .2s; flex-shrink:0;
+}
+.chk-box.ticked { background:linear-gradient(135deg,#e8b84b,#c9973a); border-color:transparent; box-shadow:0 4px 12px rgba(201,151,58,0.4); transform:scale(1.08); }
+.chk-lbl { font-size:13px; font-weight:600; color:var(–accent); text-align:right; line-height:1.5; }
+
+/* ─── SUBMIT ZONE ─── */
+.sub-zone {
+position:fixed; bottom:0; left:0; right:0;
+padding:14px 20px 30px;
+background:linear-gradient(transparent,rgba(250,243,224,0.97) 28%,var(–sand));
+z-index:50; text-align:center;
+}
+.btn-sub {
+width:100%; max-width:400px; padding:18px; border-radius:16px; border:none;
+background:linear-gradient(135deg,#1e0f06,#3b1f0e);
+color:var(–gold2); font-family:‘Cairo’,sans-serif; font-size:17px; font-weight:900;
+cursor:pointer; box-shadow:0 8px 24px rgba(30,15,6,0.28);
+transition:transform .15s; display:none;
+}
+.btn-sub.show { display:block; animation:fadeUp .3s ease both; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+.btn-sub:active { transform:scale(0.97); }
+.sub-note { font-size:11px; color:rgba(30,15,6,0.35); margin-top:7px; font-weight:400; }
+
+/* ─── THANKS PAGE ─── */
+#pg-thanks {
+background:linear-gradient(160deg,#1e0f06,#3b1f0e 60%,#1e0f06);
+min-height:100vh; display:flex; flex-direction:column;
+align-items:center; justify-content:center; padding:40px 24px; text-align:center;
+}
+.ty-icon { font-size:52px; animation:popIn .5s cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes popIn { from{transform:scale(0) rotate(-20deg);opacity:0} to{transform:scale(1) rotate(0);opacity:1} }
+.ty-title { color:var(–gold2); font-size:28px; font-weight:900; margin-top:18px; }
+.ty-sub { color:rgba(245,230,200,0.75); font-size:14px; font-weight:400; line-height:1.8; margin-top:10px; max-width:300px; }
+.ty-joke { background:rgba(201,151,58,0.14); border:1px solid rgba(201,151,58,0.28); border-radius:18px; padding:18px 20px; margin-top:24px; max-width:340px; color:rgba(245,230,200,0.9); font-size:14px; font-weight:400; line-height:1.85; }
+.ty-credit { margin-top:30px; color:rgba(201,151,58,0.5); font-size:12px; font-weight:400; line-height:1.7; }
+.ty-credit b { color:var(–gold); font-weight:700; }
+
+/* ─── ADMIN ─── */
+#pg-admin { background:var(–sand); }
+.adm-hdr { background:linear-gradient(135deg,#1e0f06,#3b1f0e); padding:22px 20px; text-align:center; }
+.adm-hdr h2 { color:var(–gold2); font-size:18px; font-weight:900; }
+.adm-hdr p { color:rgba(201,151,58,0.65); font-size:12px; font-weight:400; margin-top:4px; }
+.adm-body { padding:20px; }
+.adm-stats { background:linear-gradient(135deg,rgba(201,151,58,0.1),rgba(201,151,58,0.04)); border:1px solid var(–border); border-radius:18px; padding:16px; margin-bottom:18px; display:flex; justify-content:space-around; text-align:center; }
+.stn { font-size:30px; font-weight:900; color:var(–gold); }
+.stl { font-size:11px; font-weight:400; color:var(–accent); opacity:.8; margin-top:2px; }
+.rcard { background:#fff; border:1px solid var(–border); border-radius:16px; padding:18px; margin-bottom:12px; box-shadow:0 2px 8px rgba(30,15,6,0.06); }
+.rcn { color:var(–gold); font-size:15px; font-weight:900; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(–border); }
+.rrow { display:flex; justify-content:space-between; gap:8px; font-size:12px; margin-bottom:5px; align-items:flex-start; }
+.rq { color:var(–accent); font-weight:600; flex:1; }
+.ra { color:var(–dark); font-weight:500; text-align:left; max-width:55%; }
+.no-r { text-align:center; color:var(–accent); opacity:.55; padding:40px; font-size:14px; font-weight:400; }
+
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+.shake { animation:shake .35s ease; }
+</style>
+
+</head>
+<body>
+
+<!-- LANDING -->
+
+<div class="page active" id="pg-land">
+  <div class="land-icon">🏇</div>
+  <div class="land-title">طلعة الحلقة<br>التذكارية</div>
+  <div class="land-sub">سجّل رأيك — الاستبيان الرسمي</div>
+
+  <div class="sep"><div class="sep-line"></div><div class="sep-dot"></div><div class="sep-line"></div></div>
+
+  <div class="stories">
+    <div class="scard">
+      <div class="scard-emoji">☀️</div>
+      <div class="scard-text"><b>يوم ما يُنسى</b> — خرجنا من الروتين وعشنا يوماً ملأه الضحك والحماس، اللي ما يجي إلا لما تجتمع ناس طيبين في مكان صح.</div>
+    </div>
+    <div class="scard">
+      <div class="scard-emoji">😂</div>
+      <div class="scard-text"><b>اللحظة الذهبية:</b> لما جاء صاحبنا يركب الخيل بثقة المحترف، والخيل قرر هو الوجهة — والضحك استمر ٢٠ دقيقة بدون توقف 🐴💨</div>
+    </div>
+    <div class="scard">
+      <div class="scard-emoji">🏆</div>
+      <div class="scard-text"><b>المسابقات كشفت مواهب:</b> فينا بطل في التصفيق الزائد، وبطل ثاني في التعليق على الخاسرين وهو خاسر أصلاً.</div>
+    </div>
+    <div class="joke">
+      <div class="joke-label">🎭 نكتة اليوم</div>
+      <div class="joke-text">قيل لأحد المشاركين: كيف كانت تجربة ركوب الخيل؟<br>قال: «ممتازة... من بعيد»<br><br>😂😂😂</div>
+    </div>
+  </div>
+
+  <div class="sep" style="margin-top:24px;"><div class="sep-line"></div><div class="sep-dot"></div><div class="sep-line"></div></div>
+
+  <div class="name-sec">
+    <div class="name-label">✍️ سجّل اسمك أولاً</div>
+    <input class="name-inp" id="nameInp" type="text" placeholder="اكتب اسمك هنا..." maxlength="40">
+    <button class="btn-enter" onclick="goEnter()">ابدأ التقييم ←</button>
+    <div class="credit-land">بدر التويجري © 2025 — جميع الحقوق محفوظة</div>
+  </div>
+</div>
+
+<!-- RATING -->
+
+<div class="page" id="pg-rate">
+  <div class="rate-hdr">
+    <div class="rate-hdr-g" id="hdrName">أهلاً بك</div>
+    <div class="rate-hdr-t">📝 استبيان الطلعة الرسمي</div>
+  </div>
+
+  <div class="rate-body">
+
+```
+<div class="qb">
+  <div class="qb-em">⭐</div>
+  <div class="qb-t">كيف تقيّم الطلعة بشكل عام؟</div>
+  <div class="stars">
+    <input type="radio" name="ovr" id="s5" value="5"><label for="s5">★</label>
+    <input type="radio" name="ovr" id="s4" value="4"><label for="s4">★</label>
+    <input type="radio" name="ovr" id="s3" value="3"><label for="s3">★</label>
+    <input type="radio" name="ovr" id="s2" value="2"><label for="s2">★</label>
+    <input type="radio" name="ovr" id="s1" value="1"><label for="s1">★</label>
+  </div>
+</div>
+
+<div class="qb">
+  <div class="qb-em">😂</div>
+  <div class="qb-t">كم مرة ضحكت لدرجة الدموع؟</div>
+  <div class="dmeter" id="dm-laugh">
+    <div class="ddot" onclick="setDot('laugh',this,1)">١</div>
+    <div class="ddot" onclick="setDot('laugh',this,2)">٢</div>
+    <div class="ddot" onclick="setDot('laugh',this,3)">٣</div>
+    <div class="ddot" onclick="setDot('laugh',this,4)">٤</div>
+    <div class="ddot" onclick="setDot('laugh',this,5)">٥</div>
+    <div class="ddot" onclick="setDot('laugh',this,6)">٦+</div>
+  </div>
+</div>
+
+<div class="qb">
+  <div class="qb-em">🐴</div>
+  <div class="qb-t">تجربة ركوب الخيل — كيف وصفها؟</div>
+  <div class="opts c1" id="q-horse">
+    <button class="opt" onclick="pick(this,'horse')"><span class="opt-em">🦸</span>أنا فارس أصيل وتحكمت بالخيل كاملاً</button>
+    <button class="opt" onclick="pick(this,'horse')"><span class="opt-em">😬</span>ركبت... بس الخيل هو اللي قرر الوجهة</button>
+    <button class="opt" onclick="pick(this,'horse')"><span class="opt-em">😨</span>شفت الخيل من بعيد وقلت يكفي</button>
+    <button class="opt" onclick="pick(this,'horse')"><span class="opt-em">📸</span>ما ركبت بس كنت المصور الرسمي</button>
+  </div>
+</div>
+
+<div class="qb">
+  <div class="qb-em">🏆</div>
+  <div class="qb-t">المسابقات — ما هو إنجازك الأسطوري؟</div>
+  <div class="opts" id="q-comp">
+    <button class="opt" onclick="pick(this,'comp')"><span class="opt-em">🥇</span>فزت وكلهم شهدوا</button>
+    <button class="opt" onclick="pick(this,'comp')"><span class="opt-em">🎭</span>فزت بجائزة أكثر شخص يضحك على نفسه</button>
+    <button class="opt" onclick="pick(this,'comp')"><span class="opt-em">🤫</span>خسرت بس ما أعترف</button>
+    <button class="opt" onclick="pick(this,'comp')"><span class="opt-em">🧑‍⚖️</span>كنت الحكم وكلهم يزعلون منه</button>
+  </div>
+</div>
+
+<div class="qb">
+  <div class="qb-em">🌡️</div>
+  <div class="qb-t">مزاجك طول اليوم كان...</div>
+  <div class="mood-row" id="moodRow">
+    <span class="mood-em" onclick="setMood(this,1)">😴</span>
+    <span class="mood-em" onclick="setMood(this,2)">😐</span>
+    <span class="mood-em" onclick="setMood(this,3)">🙂</span>
+    <span class="mood-em" onclick="setMood(this,4)">😄</span>
+    <span class="mood-em" onclick="setMood(this,5)">🤩</span>
+  </div>
+  <div class="mood-lbl"><span>زهقان</span><span>أسطوري</span></div>
+</div>
+
+<div class="qb">
+  <div class="qb-em">🍖</div>
+  <div class="qb-t">الأكل والشرب — كيف كان؟</div>
+  <div class="opts c3" id="q-food">
+    <button class="opt" onclick="pick(this,'food')"><span class="opt-em">👑</span>ملوكي</button>
+    <button class="opt" onclick="pick(this,'food')"><span class="opt-em">👍</span>كويس</button>
+    <button class="opt" onclick="pick(this,'food')"><span class="opt-em">🫥</span>انشغلنا</button>
+  </div>
+</div>
+
+<div class="qb">
+  <div class="qb-em">🎬</div>
+  <div class="qb-t">اللحظة الأضحك في اليوم؟</div>
+  <div class="opts" id="q-moment">
+    <button class="opt" onclick="pick(this,'moment')"><span class="opt-em">🐴</span>موقف الخيل اللي ما يُنسى</button>
+    <button class="opt" onclick="pick(this,'moment')"><span class="opt-em">🏃</span>أحد ركض من غير سبب</button>
+    <button class="opt" onclick="pick(this,'moment')"><span class="opt-em">🗣️</span>كلام جاء في غير محله</button>
+    <button class="opt" onclick="pick(this,'moment')"><span class="opt-em">🎯</span>لحظة في المسابقة لا تُصدق</button>
+  </div>
+</div>
+
+<div class="qb">
+  <div class="qb-em">🔁</div>
+  <div class="qb-t">لو قلنا نكررها الأسبوع الجاي — ردك؟</div>
+  <div class="opts" id="q-repeat">
+    <button class="opt" onclick="pick(this,'repeat')"><span class="opt-em">🚀</span>أنا أول واحد يحضر</button>
+    <button class="opt" onclick="pick(this,'repeat')"><span class="opt-em">🤔</span>بحسب... من يركب الخيل؟</button>
+    <button class="opt" onclick="pick(this,'repeat')"><span class="opt-em">😅</span>مكان ثاني بس نفس الناس</button>
+    <button class="opt" onclick="pick(this,'repeat')"><span class="opt-em">💼</span>أرسل بدلي</button>
+  </div>
+</div>
+
+<div class="qb">
+  <div class="qb-em">👨‍💼</div>
+  <div class="qb-t">بدر التويجري منظّم الطلعة — كم تعطيه؟</div>
+  <div class="qb-s">كن صادقاً... بس مو كثير 😄</div>
+  <div class="dmeter" id="dm-badr">
+    <div class="ddot" onclick="setDot('badr',this,1)">١</div>
+    <div class="ddot" onclick="setDot('badr',this,2)">٢</div>
+    <div class="ddot" onclick="setDot('badr',this,3)">٣</div>
+    <div class="ddot" onclick="setDot('badr',this,4)">٤</div>
+    <div class="ddot" onclick="setDot('badr',this,5)">٥</div>
+    <div class="ddot" onclick="setDot('badr',this,6)">💯</div>
+  </div>
+</div>
+
+<div class="qb">
+  <div class="qb-em">📝</div>
+  <div class="qb-t">أي كلام تبي تقوله؟ اللوحة لك 🎨</div>
+  <textarea class="qtx" id="commentBox" rows="4" placeholder="اكتب اللي في بالك..."></textarea>
+</div>
+
+<!-- TERMS -->
+<div class="terms-blk">
+  <div class="terms-t">
+    قبل الإرسال — اشترط الإقرار بأن<br>
+    <b>بدر التويجري</b> هو صانع هذا الموقع كاملاً
+    <small>تعبت وتبي تسرق تعبي بعد 🤨</small>
+  </div>
+  <div class="chk-wrap" onclick="toggleCheck()">
+    <div class="chk-box" id="chkBox"></div>
+    <div class="chk-lbl">نعم، أقر بذلك وأشهد على نفسي</div>
+  </div>
+</div>
+
+<div style="height:90px;"></div>
+```
+
+  </div>
+
+  <div class="sub-zone">
+    <button class="btn-sub" id="btnSub" onclick="doSubmit()">🚀 أرسل تقييمك</button>
+    <div class="sub-note">بدر التويجري © 2025</div>
+  </div>
+</div>
+
+<!-- THANKS -->
+
+<div class="page" id="pg-thanks">
+  <div class="ty-icon">🎉</div>
+  <div class="ty-title" id="tyName">شكراً!</div>
+  <div class="ty-sub">تقييمك وصل وتم حفظه ✅<br>رأيك يهمنا — حتى لو كان ضحكة 😂</div>
+  <div class="ty-joke">
+    <div style="color:var(--gold2);font-weight:700;margin-bottom:8px;">🎭 نكتة الوداع</div>
+    قال أحدهم بعد الطلعة:<br>«أحسن يوم في حياتي»<br>وبعدها بـ ٣ دقايق نام في السيارة 😂
+  </div>
+  <div class="ty-credit">
+    صنع بكل تعب وحب من<br>
+    <b>بدر التويجري</b> 😤
+  </div>
+</div>
+
+<!-- ADMIN -->
+
+<div class="page" id="pg-admin">
+  <div class="adm-hdr">
+    <h2>🔐 لوحة التحكم — بدر1194</h2>
+    <p>كل التقييمات اللي وصلت</p>
+  </div>
+  <div class="adm-body" id="admBody"></div>
+</div>
+
+<script>
+const ADMIN='بدر1194', STORE='halqa_v3';
+let user='', agreed=false;
+const ans={};
+
+function getData(){try{return JSON.parse(localStorage.getItem(STORE)||'[]');}catch{return[];}}
+function saveData(d){const a=getData();a.push(d);localStorage.setItem(STORE,JSON.stringify(a));}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+
+function goEnter(){
+  const v=document.getElementById('nameInp').value.trim();
+  if(!v){const el=document.getElementById('nameInp');el.classList.add('shake');el.focus();setTimeout(()=>el.classList.remove('shake'),400);return;}
+  user=v;
+  if(v===ADMIN){loadAdmin();showPage('pg-admin');return;}
+  document.getElementById('hdrName').textContent='أهلاً '+v+' 👋';
+  showPage('pg-rate');
+}
+
+function pick(el,grp){
+  el.parentElement.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');
+  ans[grp]=el.innerText.trim();
+}
+
+function setDot(grp,el,val){
+  ans[grp]=val;
+  document.querySelectorAll('#dm-'+grp+' .ddot').forEach((d,i)=>{if(i<val)d.classList.add('lit');else d.classList.remove('lit');});
+}
+
+function setMood(el,val){
+  ans['mood']=['😴','😐','🙂','😄','🤩'][val-1];
+  document.querySelectorAll('#moodRow .mood-em').forEach(e=>e.classList.remove('on'));
+  el.classList.add('on');
+}
+
+function toggleCheck(){
+  agreed=!agreed;
+  const box=document.getElementById('chkBox');
+  const btn=document.getElementById('btnSub');
+  if(agreed){box.classList.add('ticked');box.textContent='✅';btn.classList.add('show');}
+  else{box.classList.remove('ticked');box.textContent='';btn.classList.remove('show');}
+}
+
+function doSubmit(){
+  if(!agreed)return;
+  const ovr=document.querySelector('input[name="ovr"]:checked');
+  if(!ovr){alert('اختر التقييم النجمي ⭐');return;}
+  const d={name:user,time:new Date().toLocaleString('ar-SA'),overall:ovr.value+' نجوم',laugh:ans['laugh']||'—',horse:ans['horse']||'—',comp:ans['comp']||'—',mood:ans['mood']||'—',food:ans['food']||'—',moment:ans['moment']||'—',repeat:ans['repeat']||'—',badr:ans['badr']||'—',comment:document.getElementById('commentBox').value||'—'};
+  saveData(d);
+  document.getElementById('tyName').textContent='شكراً '+user+'! 🎉';
+  showPage('pg-thanks');
+}
+
+function loadAdmin(){
+  const all=getData();
+  const body=document.getElementById('admBody');
+  const avg=all.length?(all.reduce((a,r)=>a+(parseInt(r.overall)||0),0)/all.length).toFixed(1):'—';
+  const horses=all.filter(r=>r.horse&&r.horse.includes('فارس')).length;
+  body.innerHTML=`<div class="adm-stats"><div><div class="stn">${all.length}</div><div class="stl">مشارك</div></div><div><div class="stn">${avg}</div><div class="stl">متوسط التقييم</div></div><div><div class="stn">${horses}</div><div class="stl">فوارس حقيقيين</div></div></div>`+(all.length===0?'<div class="no-r">لا يوجد تقييمات 🕳️</div>':[...all].reverse().map(r=>`<div class="rcard"><div class="rcn">👤 ${r.name} <span style="font-size:10px;color:rgba(0,0,0,0.3);font-weight:400;">— ${r.time}</span></div>${[['التقييم العام',r.overall],['الضحك',r.laugh],['الخيل',r.horse],['المسابقات',r.comp],['المزاج',r.mood],['الأكل',r.food],['أضحك لحظة',r.moment],['يكررها؟',r.repeat],['تقييم بدر',r.badr],['تعليق',r.comment]].map(([q,a])=>`<div class="rrow"><div class="rq">${q}</div><div class="ra">${a}</div></div>`).join('')}</div>`).join(''));
+}
+
+document.getElementById('nameInp').addEventListener('keydown',function(e){if(e.key==='Enter'){this.blur();goEnter();}});
+</script>
+
+</body>
+</html>
